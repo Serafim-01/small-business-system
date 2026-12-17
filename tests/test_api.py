@@ -85,3 +85,30 @@ def test_customer_and_order():
         json={"customer_id": 999, "total": 150, "status": "created"}
     )
     assert r.status_code == 404
+
+def test_order_with_products():
+    reset_db()
+    p1 = client.post("/products", json={"name": "Laptop", "price": 900}).json()
+    p2 = client.post("/products", json={"name": "Mouse", "price": 25}).json()
+    c = client.post("/customers", json={"name": "Alex", "email": "alex@example.com"}).json()
+
+    r = client.post(
+        "/orders/with-products",
+        json={"customer_id": c["id"], "product_ids": [p1["id"], p2["id"]]}
+    )
+    assert r.status_code == 201
+    data = r.json()
+    assert data["total"] == 925
+    assert len(data["products"]) == 2
+
+    r_bad_customer = client.post(
+        "/orders/with-products",
+        json={"customer_id": 999, "product_ids": [p1["id"]]}
+    )
+    assert r_bad_customer.status_code == 404
+
+    r_bad_product = client.post(
+        "/orders/with-products",
+        json={"customer_id": c["id"], "product_ids": [999]}
+    )
+    assert r_bad_product.status_code == 400

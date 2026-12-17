@@ -35,6 +35,10 @@ class OrderCreate(BaseModel):
     total: float = Field(gt=0)
     status: str = Field(default="created", max_length=50)
 
+class OrderCreateWithProducts(BaseModel):
+    customer_id: int
+    product_ids: list[int] = Field(min_length=1)
+
 class OrderResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -42,3 +46,4 @@ class OrderResponse(BaseModel):
     customer_id: int
     total: float
     status: str
+    products: list[ProductResponse] = []

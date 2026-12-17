@@ -64,3 +64,11 @@ Algorithm for POST /orders with payload {"customer_id": 1, "product_ids": [1, 2]
 4. Create order in a transaction and flush to get order.id.
 5. Insert records into order_products (order_id, product_id).
 6. Commit transaction and return order with products.
+
+## Order with product_ids
+
+POST /orders/with-products with body {"customer_id": 1, "product_ids": [1, 2]}
+- Checks customer exists (404 if not)
+- Checks all products exist (400 if missing)
+- Calculates total automatically
+- Saves order_products relation

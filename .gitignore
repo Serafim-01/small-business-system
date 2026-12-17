@@ -1,5 +1,4 @@
-.venv/
+﻿.venv/
 __pycache__/
 *.db
 .pytest_cache/
-alembic/versions/__pycache__/
